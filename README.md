@@ -1,5 +1,7 @@
-# Vitrina de efectos
+# Portafolio de Alejandra Gómez Gutiérrez
 
-Página web con seis animaciones interactivas hechas con WebGL y CSS, sin librerías.
+Sitio publicado: https://alejagoguti-cpu.github.io/1/
 
-Para verla, abre `index.html` en el navegador.
+- `index.html`: portafolio
+- `img/`: imágenes de los proyectos
+- `efectos/`: Vitrina de efectos, seis animaciones interactivas
