@@ -4,184 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Alejandra Gómez Gutiérrez, arquitecta</title>
-<meta name="description" content="Portafolio de Alejandra Gómez Gutiérrez: arquitectura, modelos BIM, recorridos 3D y simulación urbana.">
+<meta name="description" content="Portafolio interactivo de Alejandra Gómez Gutiérrez: maquetas 3D que se giran, se abren y cambian.">
 <meta property="og:title" content="Alejandra Gómez Gutiérrez, arquitecta">
-<meta property="og:description" content="Arquitectura, modelos BIM, recorridos 3D y simulación urbana.">
+<meta property="og:description" content="Un portafolio de maquetas 3D que se giran, se abren y cambian.">
 <meta property="og:image" content="https://alejagoguti-cpu.github.io/1/img/namay-habitacion.jpg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Plus+Jakarta+Sans:wght@400;600&display=swap">
-<style>
-/* Marca AGG: obsidiana, turquesa y oro. Portada tras cristal estriado; luego proyectos a ancho completo y un índice. */
-:root{color-scheme:dark;--bg:#0c0d10;--ink:#f5f3ee;--mut:#a3a7b0;--line:#ffffff1f;--tur:#00b7cb;--oro:#e5a962;
---d:"Playfair Display",Georgia,serif;--t:"Plus Jakarta Sans",system-ui,sans-serif;--g:clamp(18px,5vw,72px)}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--t)}
-a{color:inherit}
-a:focus-visible{outline:2px solid var(--tur);outline-offset:4px}
-img{display:block;max-width:100%}
-h1,h2,h3,p{margin:0}
-h1,h2,h3{font-family:var(--d);font-weight:400;text-wrap:balance}
-nav{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:center;padding:18px var(--g)}
-nav b{margin-right:auto;font:500 1.15rem var(--d)}
-nav a{text-decoration:none;font-size:.92rem;padding:6px 0}
-nav a:hover{color:var(--tur)}
-.hero{position:relative;height:clamp(460px,76vh,780px);overflow:hidden}
-.hero img,.hero canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero canvas{touch-action:pan-y}
-.hero div{position:absolute;inset:auto 0 0;padding:120px var(--g) 40px;background:linear-gradient(transparent,#0c0d10e6 70%);pointer-events:none}
-h1{font-size:clamp(2.7rem,8.2vw,7rem);line-height:.98;letter-spacing:-.02em}
-h1 em{color:var(--oro)}
-.hero p{margin-top:16px;font-size:clamp(1rem,1.6vw,1.2rem);max-width:46ch}
-.intro{padding:72px var(--g);display:grid;grid-template-columns:3fr 2fr;gap:32px 64px}
-.intro h2{font-size:clamp(1.6rem,3.2vw,2.6rem);line-height:1.25}
-.intro ul{list-style:none;margin:0;padding:0}
-.intro li{padding:12px 0;border-top:1px solid var(--line)}
-.p{padding:0 var(--g) 88px;display:grid;grid-template-columns:7fr 4fr;gap:24px 48px;align-items:end}
-.p.alt{grid-template-columns:4fr 7fr}
-.p.alt>.pic{order:2}
-.pic{overflow:hidden;display:block;aspect-ratio:16/9}
-.pic img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
-.pic:hover img{transform:scale(1.045)}
-.p h3{font-size:clamp(1.9rem,3.6vw,3rem);line-height:1.1}
-.where{color:var(--oro);font-size:.92rem;margin:8px 0 14px}
-.p p{color:var(--mut)}.p .where{color:var(--oro)}
-.go{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:18px}
-.go a{color:var(--tur);font-weight:600;text-underline-offset:5px;text-decoration-thickness:1px;padding:4px 0}
-.go a:hover{color:var(--ink)}
-.duo{order:3;grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:24px}
-#mas{padding:0 var(--g) 88px}
-#mas h2{font-size:clamp(1.8rem,3.6vw,3rem);margin-bottom:24px}
-#mas a{display:grid;grid-template-columns:2fr 3fr auto;gap:4px 32px;align-items:baseline;padding:18px 0;border-top:1px solid var(--line);text-decoration:none;transition:padding .3s,color .3s}
-#mas a:hover{padding-left:14px;color:var(--tur)}
-#mas b{font:400 1.35rem var(--d)}
-#mas span{color:var(--mut)}
-footer{padding:64px var(--g);border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:20px 48px;justify-content:space-between;align-items:end}
-footer h2{font-size:clamp(1.8rem,4.5vw,3.6rem);line-height:1.1}
-@media(max-width:760px){.intro,.p,.p.alt{grid-template-columns:1fr}.p.alt>.pic{order:0}#mas a{grid-template-columns:1fr auto}#mas span{grid-column:1/-1;grid-row:2}nav b{width:100%}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-</style>
+<link rel="stylesheet" href="estilo.css">
 </head>
 <body>
-<nav><b>Alejandra Gómez Gutiérrez</b><a href="#proyectos">Proyectos</a><a href="#mas">Más trabajo</a><a href="#contacto">Contacto</a></nav>
+<canvas id="c" aria-label="Maquetas 3D de los proyectos"></canvas>
+<div id="labels"></div>
 
-<header class="hero">
-<img src="img/namay-habitacion.jpg" alt="Habitación de Hacienda Namay con ventanales hacia el jardín">
-<canvas id="c" aria-hidden="true"></canvas>
-<div><h1>Arquitectura que se recorre <em>antes de construirse</em></h1>
-<p>Soy Alejandra, arquitecta. Pasa el cursor o el dedo por el cristal para ver el proyecto que hay detrás.</p></div>
-</header>
+<header><button id="home" class="name">Alejandra Gómez Gutiérrez</button><button id="night" class="pill" aria-pressed="false">Ver de noche</button></header>
 
-<main>
-<section class="intro">
-<h2>Uno diseño arquitectónico y tecnología: modelos BIM, recorridos 3D en el navegador y simulaciones de ciudad.</h2>
-<ul><li>Remodelación y diseño interior</li><li>Coordinación y bibliotecas BIM en Revit</li><li>Visores y recorridos 3D interactivos</li><li>Análisis territorial y modelamiento dinámico</li></ul>
-</section>
+<section id="panel" aria-live="polite"></section>
+<p id="hint"></p>
+<nav id="nav" aria-label="Proyectos"></nav>
 
-<div id="proyectos">
-<article class="p">
-<a class="pic" href="https://alejagoguti-cpu.github.io/hacienda-namay-presentacion/"><img src="img/namay-escritorio.jpg" alt="Render del escritorio y la habitación de Hacienda Namay"></a>
-<div><h3>Hacienda Namay</h3><p class="where">Albán, Cundinamarca. 1.335 m s. n. m.</p>
-<p>Remodelación de una finca de descanso. El proyecto parte del clima del lugar, de quienes la habitan y de su paisaje.</p>
-<div class="go"><a href="https://alejagoguti-cpu.github.io/hacienda-namay-presentacion/">Ver la presentación</a></div></div>
-</article>
-
-<article class="p alt">
-<a class="pic" href="https://alejagoguti-cpu.github.io/hlf-salon-vip/"><img loading="lazy" src="img/fontana-terraza.webp" alt="Render de la terraza de ladrillo del Hotel La Fontana"></a>
-<div><h3>Hotel La Fontana</h3><p class="where">Bogotá. Con BACO Studio</p>
-<p>Modelo digital del hotel: el edificio en su entorno, el Salón VIP con su terraza y las habitaciones 214 a 225. Puedes caminar por ellos y cambiar los materiales.</p>
-<div class="go"><a href="https://alejagoguti-cpu.github.io/hlf-salon-vip/">Salón VIP y terraza</a><a href="https://alejagoguti-cpu.github.io/hlf-piso2/">Piso 2</a><a href="https://alejagoguti-cpu.github.io/HLF/">Edificio</a></div></div>
-<div class="duo"><a class="pic" href="https://alejagoguti-cpu.github.io/HLF/"><img loading="lazy" src="img/fontana-visor.webp" alt="Visor 3D del Hotel La Fontana en su contexto urbano"></a>
-<a class="pic" href="https://alejagoguti-cpu.github.io/HLF-familias-MEP/"><img loading="lazy" src="img/biblioteca-bim.jpg" alt="Portada de la biblioteca de familias BIM del hotel"></a></div>
-</article>
-
-<article class="p">
-<a class="pic" href="https://alejagoguti-cpu.github.io/simulador-kennedy/"><img loading="lazy" src="img/kennedy.webp" alt="Vista aérea de Kennedy, Bogotá, al atardecer"></a>
-<div><h3>Simulador Kennedy</h3><p class="where">Kennedy, Bogotá. Con Ana Sofía Casas y Juan José Trujillo</p>
-<p>¿Qué pasaría si…? Seis simulaciones de la localidad durante quince años, con y sin propuesta, sobre un modelo 3D del territorio.</p>
-<div class="go"><a href="https://alejagoguti-cpu.github.io/simulador-kennedy/">Abrir el simulador</a><a href="https://alejagoguti-cpu.github.io/simulador-kennedy-video/">Ver el video</a></div></div>
-</article>
-
-<article class="p alt">
-<a class="pic" href="https://alejagoguti-cpu.github.io/tierra-bomba-interactivo/"><img loading="lazy" src="img/tierra-bomba.jpg" alt="Portada de la tesis Tierra Bomba con la costa de la isla"></a>
-<div><h3>Tierra Bomba</h3><p class="where">Tesis de grado. Con Ana Casas</p>
-<p>Planificación y adaptación territorial frente a la pérdida de suelo costero, con escenarios de erosión a 10, 20 y 30 años.</p>
-<div class="go"><a href="https://alejagoguti-cpu.github.io/tierra-bomba-interactivo/">Explorar la tesis</a></div></div>
-</article>
-</div>
-
-<section id="mas"><h2>Más trabajo</h2>
-<a href="https://alejagoguti-cpu.github.io/BACOHLF-2/"><b>Torre Suites</b><span>Propuesta BIM con BACO Studio, de LOD 300 a gemelo digital</span><i>↗</i></a>
-<a href="https://alejagoguti-cpu.github.io/HLF-familias-MEP/"><b>Biblioteca BIM</b><span>Familias de Revit del Hotel La Fontana por especialidad</span><i>↗</i></a>
-<a href="https://alejagoguti-cpu.github.io/rivers-cucuta/"><b>Rivers Mall</b><span>Contexto urbano 3D del lote en Cúcuta</span><i>↗</i></a>
-<a href="https://alejagoguti-cpu.github.io/bavaria-comun/"><b>Bavaria Común</b><span>La antigua fábrica de Kennedy: un territorio, dos futuros posibles</span><i>↗</i></a>
-<a href="https://alejagoguti-cpu.github.io/ciudad-sistema-sociotecnico/"><b>La ciudad como sistema</b><span>Plataforma sobre sistemas sociotécnicos y coherencia de políticas</span><i>↗</i></a>
-<a href="https://alejagoguti-cpu.github.io/analisis-territorial-urbano/"><b>Análisis territorial</b><span>Guía interactiva de modelación urbana en Colombia</span><i>↗</i></a>
-<a href="efectos/"><b>Vitrina de efectos</b><span>Seis animaciones interactivas hechas con código</span><i>↗</i></a>
-</section>
-</main>
-
-<footer id="contacto"><h2>¿Tienes un proyecto en mente?</h2><div class="go"><a href="https://github.com/alejagoguti-cpu">Ver mi GitHub</a></div></footer>
-
-<script>
-/* Cristal estriado sobre los renders: se aclara alrededor del cursor y cambia de imagen cada 7 s */
-(() => {
-  const c = document.getElementById('c'), gl = c.getContext('webgl');
-  if (!gl) return c.remove();
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const p = gl.createProgram();
-  const add = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); gl.attachShader(p, s); };
-  add(gl.VERTEX_SHADER, 'attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}');
-  add(gl.FRAGMENT_SHADER, `precision highp float;
-uniform vec2 r,m;uniform float n,k,asA,asB,open;uniform sampler2D A,B;
-vec3 pic(sampler2D s,vec2 u,float asp){float ca=r.x/r.y;vec2 z=ca>asp?vec2(1.,asp/ca):vec2(ca/asp,1.);return texture2D(s,(u-.5)*z+.5).rgb;}
-void main(){vec2 u=gl_FragCoord.xy/r;
- float d=length((u-m)*vec2(r.x/r.y,1.));
- float g=1.-open*smoothstep(.46,.12,d);
- float f=fract(u.x*n)-.5;
- vec2 q=u;q.x+=f*f*f*7./n*g;
- vec3 col=vec3(0);
- for(int i=0;i<5;i++){vec2 o=vec2((float(i)-2.)*.9/n*abs(f)*.35*g,0);
-  float w=smoothstep(0.,1.,clamp(k*1.6-(1.-u.x)*.6,0.,1.));
-  col+=mix(pic(A,q+o,asA),pic(B,q+o,asB),w);}
- col/=5.;
- col*=1.-g*(.16-.2*cos(f*3.1416));
- col+=pow(max(0.,1.-abs(f+.3)*8.),3.)*.13*g;
- gl_FragColor=vec4(col,1);}`);
-  gl.linkProgram(p);
-  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) { console.error(gl.getProgramInfoLog(p)); return c.remove(); }
-  gl.useProgram(p);
-  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,3,-1,-1,3]), gl.STATIC_DRAW);
-  gl.enableVertexAttribArray(0); gl.bindAttribLocation(p, 0, 'a'); gl.vertexAttribPointer(gl.getAttribLocation(p,'a'),2,gl.FLOAT,false,0,0);
-  const u = n => gl.getUniformLocation(p, n), U = Object.fromEntries(['r','m','n','k','asA','asB','open','A','B'].map(n=>[n,u(n)]));
-  const tex = src => new Promise(ok => { const im = new Image(); im.onload = () => {
-      const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
-      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);
-      for (const [a,b] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D,a,b);
-      ok({t, a: im.width/im.height}); }; im.onerror = () => ok(null); im.src = src; });
-  let m = [.66,.62], to = [.66,.62], open = .85, seen = true, last = 0;
-  c.addEventListener('pointermove', e => { const b = c.getBoundingClientRect(); to = [(e.clientX-b.left)/b.width, (b.bottom-e.clientY)/b.height]; last = performance.now(); if (still) requestAnimationFrame(draw); });
-  let pics = [];
-  function draw(ms) {
-    if (!still) requestAnimationFrame(draw);
-    if (!seen || !pics.length) return;
-    const q = Math.min(devicePixelRatio||1, 1.5), w = Math.round(c.clientWidth*q), h = Math.round(c.clientHeight*q);
-    if (c.width!==w || c.height!==h) { c.width = w; c.height = h; gl.viewport(0,0,w,h); }
-    if (!still && ms-last > 3000) to = [.6+.22*Math.sin(ms*.0005), .62+.12*Math.cos(ms*.0007)];
-    const s = still ? 1 : .07; m = m.map((v,i)=>v+(to[i]-v)*s);
-    const T = still ? 0 : ms/7000, i = Math.floor(T), A = pics[i%pics.length], B = pics[(i+1)%pics.length];
-    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, A.t);
-    gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, B.t);
-    gl.uniform1i(U.A,0); gl.uniform1i(U.B,1); gl.uniform1f(U.asA,A.a); gl.uniform1f(U.asB,B.a);
-    gl.uniform2f(U.r,w,h); gl.uniform2f(U.m,m[0],m[1]); gl.uniform1f(U.n,Math.max(12,c.clientWidth/42));
-    gl.uniform1f(U.k, Math.max(0,(T-i-.75)*4)); gl.uniform1f(U.open, open);
-    gl.drawArrays(gl.TRIANGLES,0,3);
-  }
-  new IntersectionObserver(e => seen = e[0].isIntersecting).observe(c);
-  if (still) addEventListener('resize', () => requestAnimationFrame(draw));
-  tex('img/namay-habitacion.jpg').then(async a => { if (!a) return c.remove(); pics = [a]; requestAnimationFrame(draw);
-    for (const s of ['img/kennedy.webp','img/namay-escritorio.jpg']) { const t = await tex(s); if (t) pics = [...pics, t]; } });
-})();
-</script>
+<dialog id="viewer"><div class="bar"><b id="vt"></b><a id="vo" target="_blank" rel="noopener">Abrir aparte</a><button id="vc" class="pill">Cerrar</button></div><div id="vb"></div></dialog>
+<noscript><p style="position:fixed;inset:40% 20px auto">Activa JavaScript para recorrer el portafolio, o entra a <a href="https://github.com/alejagoguti-cpu">mi GitHub</a>.</p></noscript>
+<script type="module" src="app.js"></script>
 </body>
 </html>
