@@ -55,7 +55,7 @@ out vec4 o;
 vec2 cover(float s){ float w=r.x/r.y; return w>s?vec2(1.,s/w):vec2(w/s,1.); }
 vec3 shot(sampler2D I,sampler2D D,vec2 u,float asp,vec4 z){
   vec2 S=cover(asp)/1.07, C=.5+pan*(1.-S)*.5; vec2 q=u-.5, f=z.xy; float d=1.,st=1./36.,last=0.; vec2 p=q,pl=q;
-  for(int i=0;i<37;i++){ p=f+(q-f)/(1.+z.z*(.3+1.5*d))-m*(d-.35); float h=texture(D,p*S+C).r;
+  for(int i=0;i<37;i++){ p=f+(q-f)/(1.+z.z*(.75+.6*d))-m*(d-.35); float h=texture(D,p*S+C).r;
     if(h>=d){ float e=h-d, k=e/max(e+last,1e-4); p=mix(p,pl,i>0?k:0.); break; } last=d-h; pl=p; d-=st; }
   return texture(I,p*S+C).rgb; }
 vec3 pano(sampler2D I,vec2 u){ vec2 q=(u*2.-1.)*vec2(r.x/r.y,1.)*look.z; vec3 v=normalize(vec3(q,-1.)); float c=cos(look.y),s=sin(look.y); v.yz=mat2(c,s,-s,c)*v.yz; float yaw=atan(v.x,-v.z)+look.x;
@@ -112,7 +112,7 @@ c.addEventListener('pointerdown',e=>{ down=[e.clientX,e.clientY]; moved=0; c.set
 c.addEventListener('pointermove',e=>{ const W=innerWidth,H=innerHeight; lastMove=performance.now(); if (e.pointerType==='mouse'||down) { mt[0]=(e.clientX/W-.5)*2; mt[1]=(.5-e.clientY/H)*2; }
   if (down) { const dx=e.clientX-down[0], dy=e.clientY-down[1]; down=[e.clientX,e.clientY]; moved+=Math.abs(dx)+Math.abs(dy); if (cur?.pano) { lt[0]-=dx/H*1.5; lt[1]=clamp(lt[1]+dy/H*1.2,-.75,.75); } else { pt[0]=clamp(pt[0]-dx/W*2.6,-1,1); pt[1]=clamp(pt[1]+dy/H*2.6,-1,1); } }
   if (still) requestAnimationFrame(frame); });
-const up = e => { c.classList.remove('drag'); if (down && moved<7 && e.type==='pointerup' && cur) { if (cur.pano) lt[2]=lt[2]>.5?.4:.72; else if (zoomTo>0) zoomTo=0; else { focus[0]=e.clientX/innerWidth-.5; focus[1]=.5-e.clientY/innerHeight; zoomTo=.6; } } down=null; if (still) { zoom=zoomTo; requestAnimationFrame(frame); } };
+const up = e => { c.classList.remove('drag'); if (down && moved<7 && e.type==='pointerup' && cur) { if (cur.pano) lt[2]=lt[2]>.5?.4:.72; else if (zoomTo>0) zoomTo=0; else { focus[0]=e.clientX/innerWidth-.5; focus[1]=.5-e.clientY/innerHeight; zoomTo=.5; } } down=null; if (still) { zoom=zoomTo; requestAnimationFrame(frame); } };
 c.addEventListener('pointerup',up); c.addEventListener('pointercancel',up);
 let wAt = 0; addEventListener('wheel',e=>{ if ($('viewer').open||e.ctrlKey||Math.abs(e.deltaY)<10||e.target.closest('#film,#info')) return; const n=performance.now(); if (n-wAt>1300) { wAt=n; step(Math.sign(e.deltaY)); } },{passive:true});
 addEventListener('keydown',e=>{ if ($('viewer').open||e.target===$('grip')) return; if (e.key==='ArrowRight') step(1); if (e.key==='ArrowLeft') step(-1); });
@@ -127,13 +127,13 @@ function frame(ms){ if (!still) requestAnimationFrame(frame); if ($('viewer').op
   const T=still||!prev?1:clamp((performance.now()-t0)/1500,0,1), E=ease(T), k=still?1:.06, tt=ms/1000;
   if (!still && performance.now()-lastMove>2500 && !down) { mt[0]=Math.sin(tt*.42)*.75; mt[1]=Math.cos(tt*.31)*.5; if (W<760&&!cur.pano) pt[0]=Math.sin(tt*.16)*.6; if (cur.pano) lt[0]+=.0009; }
   for (let i=0;i<2;i++){ m[i]+=(mt[i]-m[i])*k; pan[i]+=(pt[i]-pan[i])*k; look[i]+=(lt[i]-look[i])*(still?1:.12); } look[2]+=(lt[2]-look[2])*k; zoom+=(zoomTo-zoom)*(still?1:.045);
-  const amp=.034, A=prev||cur, B=cur, za=[leave[0],leave[1],zoomLeave+E*1.1,0], zb=[focus[0],focus[1],zoom-(1-E)*.16,0];
+  const amp=.026, A=prev||cur, B=cur, za=[leave[0],leave[1],zoomLeave+E*1.1,0], zb=[focus[0],focus[1],zoom-(1-E)*.16,0];
   const tex=(u,t)=>{ gl.activeTexture(gl.TEXTURE0+u); gl.bindTexture(gl.TEXTURE_2D,t); }; tex(0,A.img); tex(1,A.dep); tex(2,B.img); tex(3,B.dep); tex(4,(versus||B).img); tex(5,(versus||B).dep);
   gl.uniform2f(U.r,w,h); gl.uniform2f(U.m,m[0]*amp,m[1]*amp*.8); gl.uniform2f(U.pan,pan[0],pan[1]); gl.uniform3f(U.a,A.asp,A.pano,0); gl.uniform3f(U.b,B.asp,B.pano,0); gl.uniform4fv(U.za,za); gl.uniform4fv(U.zb,zb);
   gl.uniform1f(U.mix_,clamp((T-.3)/.5,0,1)); gl.uniform1f(U.wipe,wipe); gl.uniform1f(U.vs,versus?1:0); gl.uniform1f(U.va,versus?versus.asp:1); gl.uniform3fv(U.look,look); gl.drawArrays(gl.TRIANGLES,0,3);
   const wa=W/H, Sx=(wa>B.asp?1:wa/B.asp)/1.07, Sy=(wa>B.asp?B.asp/wa:1)/1.07;
   const low = W<1000 ? $('info').offsetTop-26 : H-40;
-  for (const s of spots){ const d=B.at(s.x,s.y), px=(s.x-.5-pan[0]*(1-Sx)*.5)/Sx, py=(.5-s.y-pan[1]*(1-Sy)*.5)/Sy, g=1+zb[2]*(.3+1.5*d); const x=(px+m[0]*amp*(d-.35)-zb[0])*g+zb[0], y=(py+m[1]*amp*.8*(d-.35)-zb[1])*g+zb[1];
+  for (const s of spots){ const d=B.at(s.x,s.y), px=(s.x-.5-pan[0]*(1-Sx)*.5)/Sx, py=(.5-s.y-pan[1]*(1-Sy)*.5)/Sy, g=1+zb[2]*(.75+.6*d); const x=(px+m[0]*amp*(d-.35)-zb[0])*g+zb[0], y=(py+m[1]*amp*.8*(d-.35)-zb[1])*g+zb[1];
     s.b.q=[x,y]; const sx=(x+.5)*W, right=sx>W-210; s.b.style.flexDirection=right?'row-reverse':'row'; s.b.style.transform=`translate(${clamp(sx,24,W-24)}px,${clamp((.5-y)*H,110,low)}px) translate(${right?'calc(-100% + 19px)':'-19px'},-50%)`; s.b.style.opacity=clamp((T-.7)*4,0,1); } }
 
 if (gl && initGL()) { go(Math.max(0,PROJECTS.findIndex(p=>p.id===location.hash.slice(1))),true); }
