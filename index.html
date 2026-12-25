@@ -4,25 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Alejandra Gómez Gutiérrez, arquitecta</title>
-<meta name="description" content="Portafolio interactivo de Alejandra Gómez Gutiérrez: maquetas 3D que se giran, se abren y cambian.">
+<meta name="description" content="Portafolio de Alejandra Gómez Gutiérrez: entra y recorre hoteles, casas y ciudades a pantalla completa.">
 <meta property="og:title" content="Alejandra Gómez Gutiérrez, arquitecta">
-<meta property="og:description" content="Un portafolio de maquetas 3D que se giran, se abren y cambian.">
-<meta property="og:image" content="https://alejagoguti-cpu.github.io/1/img/namay-habitacion.jpg">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Plus+Jakarta+Sans:wght@400;600&display=swap">
+<meta property="og:description" content="Entra y recorre sus proyectos.">
+<meta property="og:image" content="https://alejagoguti-cpu.github.io/1/img/plaza-m.webp">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Plus+Jakarta+Sans:wght@400;600&display=swap">
+<link rel="preload" as="image" href="img/plaza-m.webp">
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
-<canvas id="c" aria-label="Maquetas 3D de los proyectos"></canvas>
-<div id="labels"></div>
-
-<header><button id="home" class="name">Alejandra Gómez Gutiérrez</button><button id="night" class="pill" aria-pressed="false">Ver de noche</button></header>
-
-<section id="panel" aria-live="polite"></section>
-<p id="hint"></p>
-<nav id="nav" aria-label="Proyectos"></nav>
-
-<dialog id="viewer"><div class="bar"><b id="vt"></b><a id="vo" target="_blank" rel="noopener">Abrir aparte</a><button id="vc" class="pill">Cerrar</button></div><div id="vb"></div></dialog>
-<noscript><p style="position:fixed;inset:40% 20px auto">Activa JavaScript para recorrer el portafolio, o entra a <a href="https://github.com/alejagoguti-cpu">mi GitHub</a>.</p></noscript>
+<img id="flat" src="img/plaza-m.webp" alt="">
+<canvas id="c" tabindex="-1" role="img" aria-label="Vista del proyecto"></canvas>
+<div class="shade"></div>
+<div id="spots"></div>
+<div id="wipe" hidden><i></i><button id="grip" role="slider" aria-label="Comparar antes y proyecto" aria-valuemin="0" aria-valuemax="100"></button><b class="l">Hoy, foto</b><b class="r">Proyecto, render</b></div>
+<header><button id="home">Alejandra Gómez Gutiérrez</button><nav id="nav" aria-label="Proyectos"></nav></header>
+<section id="info" aria-live="polite"></section>
+<div id="film" aria-label="Espacios de este proyecto"></div>
+<dialog id="viewer"><div class="bar"><b id="vt"></b><a id="vo" target="_blank" rel="noopener">Abrir aparte</a><button id="vc">Cerrar</button></div><div id="vb"></div></dialog>
 <script type="module" src="app.js"></script>
 </body>
 </html>

@@ -2,9 +2,8 @@
 
 Sitio publicado: https://alejagoguti-cpu.github.io/1/
 
-Portafolio 3D interactivo: cada proyecto es una maqueta que se gira, se toca y cambia.
+Recorrido a pantalla completa hecho con renders y fotos reales de los proyectos. Cada imagen tiene un mapa de profundidad que permite moverse dentro de ella.
 
-- `index.html`, `estilo.css`, `app.js`: el portafolio. Los textos y enlaces están al inicio de `app.js`.
-- `img/`: imágenes de los proyectos
-- `vendor/`: three.js 0.160.0 (licencia MIT)
+- `app.js`: textos, enlaces y puntos de paso al inicio del archivo (`SHOTS` y `PROJECTS`)
+- `img/x.webp`: imagen, `x-m.webp`: versión para celular, `x-d.webp`: profundidad, `x-s.webp`: miniatura
 - `efectos/`: Vitrina de efectos
